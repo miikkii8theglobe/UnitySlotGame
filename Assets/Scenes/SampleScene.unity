@@ -171,7 +171,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -347,6 +347,7 @@ GameObject:
   - component: {fileID: 264376761}
   - component: {fileID: 264376763}
   - component: {fileID: 264376762}
+  - component: {fileID: 264376764}
   m_Layer: 5
   m_Name: Reel_1
   m_TagString: Untagged
@@ -412,6 +413,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 264376760}
   m_CullTransparentMesh: 1
+--- !u!114 &264376764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 264376760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ae3f0375c244b0c0b715838cbd1d455, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReelController
+  reelImage: {fileID: 264376762}
+  spinInterval: 0.07
 --- !u!1 &276062231
 GameObject:
   m_ObjectHideFlags: 0
@@ -838,6 +853,7 @@ GameObject:
   - component: {fileID: 588200540}
   - component: {fileID: 588200542}
   - component: {fileID: 588200541}
+  - component: {fileID: 588200543}
   m_Layer: 5
   m_Name: Reel_2
   m_TagString: Untagged
@@ -903,6 +919,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 588200539}
   m_CullTransparentMesh: 1
+--- !u!114 &588200543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 588200539}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ae3f0375c244b0c0b715838cbd1d455, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReelController
+  reelImage: {fileID: 588200541}
+  spinInterval: 0.07
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -1007,6 +1037,83 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &756123205
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 756123207}
+  - component: {fileID: 756123206}
+  m_Layer: 0
+  m_Name: Gamemanager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &756123206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 756123205}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bfc9c008e5980cc7960160a071ae625, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlotGameManager
+  symbols:
+  - symbolName: 7
+    sprite: {fileID: 2193077994593488821, guid: cce0d53627928c33f89a90a15a3b203c, type: 3}
+    payoutMultiplier: 10
+  - symbolName: Cherry
+    sprite: {fileID: -5620835742497143143, guid: 76ee2a848bdd35a3cae414d6a37480bb, type: 3}
+    payoutMultiplier: 5
+  - symbolName: Bell
+    sprite: {fileID: -2391669244243282240, guid: ae75684efd8ec904e8affc72a18570ed, type: 3}
+    payoutMultiplier: 5
+  reels:
+  - {fileID: 264376764}
+  - {fileID: 588200543}
+  - {fileID: 1396583458}
+  stopDelays:
+  - 0.8
+  - 1.25
+  - 1.7
+  leverImage: {fileID: 1872324154}
+  leverUpSprite: {fileID: 1864720231984191186, guid: d39695ebe16ae4699a8741b74feed2be, type: 3}
+  leverDownSprite: {fileID: 1864720231984191186, guid: d39695ebe16ae4699a8741b74feed2be, type: 3}
+  leverHoldTime: 0.22
+  startingCredits: 500
+  betAmount: 50
+  spinButton: {fileID: 1872324153}
+  creditsText: {fileID: 154241922}
+  betText: {fileID: 367748806}
+  statusText: {fileID: 276062233}
+  sfxSource: {fileID: 0}
+  spinClip: {fileID: 0}
+  stopClip: {fileID: 0}
+  winClip: {fileID: 0}
+  loseClip: {fileID: 0}
+--- !u!4 &756123207
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 756123205}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 473.82904, y: 232.92719, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1396583454
 GameObject:
   m_ObjectHideFlags: 0
@@ -1018,6 +1125,7 @@ GameObject:
   - component: {fileID: 1396583455}
   - component: {fileID: 1396583457}
   - component: {fileID: 1396583456}
+  - component: {fileID: 1396583458}
   m_Layer: 5
   m_Name: Reel_3
   m_TagString: Untagged
@@ -1083,6 +1191,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1396583454}
   m_CullTransparentMesh: 1
+--- !u!114 &1396583458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1396583454}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ae3f0375c244b0c0b715838cbd1d455, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReelController
+  reelImage: {fileID: 1396583456}
+  spinInterval: 0.07
 --- !u!1 &1638498073
 GameObject:
   m_ObjectHideFlags: 0
@@ -1347,8 +1469,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 423.2, y: -337.5}
-  m_SizeDelta: {x: 52.6365, y: 72.5866}
+  m_AnchoredPosition: {x: 420, y: -245}
+  m_SizeDelta: {x: 94, y: 272}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1872324153
 MonoBehaviour:
@@ -1468,7 +1590,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.000030518, y: -8.9814}
+  m_AnchoredPosition: {x: 0.00002704, y: -8.9799}
   m_SizeDelta: {x: 1920, y: 964.04}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1973825818
@@ -1485,7 +1607,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -1593,3 +1715,4 @@ SceneRoots:
   - {fileID: 619394802}
   - {fileID: 1854542897}
   - {fileID: 1652974146}
+  - {fileID: 756123207}
